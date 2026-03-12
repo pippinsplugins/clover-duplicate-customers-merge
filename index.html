@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clover Customer Merge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0e0e0f;
+    --surface:   #18181b;
+    --surface2:  #222228;
+    --border:    #2e2e38;
+    --accent:    #c97b2e;
+    --accent2:   #e8a24b;
+    --danger:    #c0392b;
+    --success:   #27ae60;
+    --text:      #e8e6e0;
+    --muted:     #7a7880;
+    --tag-bg:    #2a2318;
+    --tag-text:  #e8a24b;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    min-height: 100vh;
+  }
+
+  /* ── Login ─────────────────────────────────────── */
+  #login-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    gap: 2rem;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,123,46,.18) 0%, transparent 70%),
+      var(--bg);
+  }
+
+  .login-mark {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 3.5rem;
+    letter-spacing: .04em;
+    color: var(--accent2);
+    line-height: 1;
+  }
+  .login-mark span { color: var(--muted); font-weight: 400; }
+
+  .login-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem 3rem;
+    text-align: center;
+    max-width: 420px;
+    width: 90%;
+  }
+  .login-card h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    margin-bottom: .5rem;
+  }
+  .login-card p {
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  /* ── Buttons ───────────────────────────────────── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .7rem 1.5rem;
+    border-radius: 6px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: all .18s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { color: var(--text); border-color: var(--accent); }
+  .btn-danger {
+    background: var(--danger);
+    color: #fff;
+  }
+  .btn-danger:hover { filter: brightness(1.15); }
+  .btn-success {
+    background: var(--success);
+    color: #fff;
+  }
+  .btn:disabled { opacity: .45; cursor: not-allowed; transform: none !important; }
+
+  /* ── App shell ─────────────────────────────────── */
+  #app-screen { display: none; min-height: 100vh; }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: .05em;
+    color: var(--accent2);
+  }
+  .logo span { color: var(--muted); font-weight: 400; }
+  .header-right { display: flex; align-items: center; gap: 1rem; }
+  .mid-text { font-size: .8rem; color: var(--muted); }
+
+  main { padding: 2rem; max-width: 1200px; margin: 0 auto; }
+
+  /* ── Stats bar ─────────────────────────────────── */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem 1.5rem;
+  }
+  .stat-label {
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--muted);
+    margin-bottom: .4rem;
+  }
+  .stat-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent2);
+  }
+
+  /* ── Controls ──────────────────────────────────── */
+  .controls {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+  }
+  .search-wrap input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .65rem 1rem .65rem 2.5rem;
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: .9rem;
+    outline: none;
+    transition: border-color .18s;
+  }
+  .search-wrap input::placeholder { color: var(--muted); }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-icon {
+    position: absolute;
+    left: .8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: .85rem;
+  }
+  .filter-tabs { display: flex; gap: .5rem; }
+  .tab {
+    padding: .55rem 1rem;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .9rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all .18s;
+  }
+  .tab.active { background: var(--tag-bg); border-color: var(--accent); color: var(--accent2); }
+  .tab:hover:not(.active) { color: var(--text); }
+
+  /* ── Duplicate groups ──────────────────────────── */
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .group-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: border-color .18s;
+  }
+  .group-card:hover { border-color: var(--accent); }
+
+  .group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .group-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  .group-meta { display: flex; align-items: center; gap: .75rem; }
+  .badge {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    border: 1px solid rgba(201,123,46,.3);
+    border-radius: 4px;
+    padding: .2rem .6rem;
+    font-size: .75rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .badge.high { background: rgba(192,57,43,.15); color: #e74c3c; border-color: rgba(192,57,43,.3); }
+  .badge.medium { background: rgba(241,196,15,.1); color: #f1c40f; border-color: rgba(241,196,15,.3); }
+  .chevron { color: var(--muted); transition: transform .2s; font-size: .8rem; }
+  .group-card.open .chevron { transform: rotate(180deg); }
+
+  .group-body { display: none; border-top: 1px solid var(--border); }
+  .group-card.open .group-body { display: block; }
+
+  .customers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+  .customer-cell {
+    background: var(--surface2);
+    padding: 1.25rem;
+    position: relative;
+  }
+  .customer-cell.primary-selected { background: rgba(39,174,96,.08); }
+  .primary-badge {
+    position: absolute;
+    top: .75rem;
+    right: .75rem;
+    background: var(--success);
+    color: #fff;
+    font-size: .65rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .2rem .5rem;
+    border-radius: 3px;
+  }
+  .customer-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: .5rem;
+  }
+  .customer-detail {
+    font-size: .82rem;
+    color: var(--muted);
+    margin-bottom: .25rem;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+  }
+  .customer-detail.highlight { color: var(--accent2); }
+  .set-primary-btn {
+    margin-top: 1rem;
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .85rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: .5rem;
+    cursor: pointer;
+    transition: all .18s;
+  }
+  .set-primary-btn:hover { border-color: var(--success); color: var(--success); }
+  .set-primary-btn.is-primary { border-color: var(--success); color: var(--success); background: rgba(39,174,96,.08); cursor: default; }
+
+  .group-actions {
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    gap: 1rem;
+  }
+  .group-actions-hint { font-size: .8rem; color: var(--muted); }
+
+  /* ── Manual merge panel ────────────────────────── */
+  .manual-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .manual-panel h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .manual-row { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; }
+  .form-group { flex: 1; min-width: 180px; }
+  .form-group label {
+    display: block;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--muted);
+    margin-bottom: .4rem;
+  }
+  .form-group select {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .65rem 1rem;
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: .9rem;
+    outline: none;
+    cursor: pointer;
+    transition: border-color .18s;
+  }
+  .form-group select:focus { border-color: var(--accent); }
+
+  /* ── Loading ───────────────────────────────────── */
+  #loading {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 40vh;
+    gap: 1.5rem;
+  }
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Empty state ───────────────────────────────── */
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--muted);
+  }
+  .empty-icon { font-size: 3rem; margin-bottom: 1rem; opacity: .5; }
+  .empty-state h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+    color: var(--text);
+    margin-bottom: .5rem;
+  }
+
+  /* ── Toast ─────────────────────────────────────── */
+  #toast-container {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    z-index: 9999;
+  }
+  .toast {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .9rem 1.25rem;
+    font-size: .9rem;
+    max-width: 360px;
+    animation: slideIn .25s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+  }
+  .toast.success { border-left: 3px solid var(--success); }
+  .toast.error   { border-left: 3px solid var(--danger); }
+  .toast-icon { font-size: 1rem; margin-top: .05rem; }
+  .toast-body { flex: 1; }
+  .toast-title { font-weight: 600; margin-bottom: .25rem; }
+  .toast-msg  { font-size: .82rem; color: var(--muted); line-height: 1.4; }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } }
+
+  /* ── Confirm dialog ────────────────────────────── */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.7);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 200;
+    backdrop-filter: blur(4px);
+  }
+  .dialog {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 480px;
+    width: 90%;
+  }
+  .dialog h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: .75rem;
+    color: var(--accent2);
+  }
+  .dialog p { font-size: .9rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.5rem; }
+  .dialog-actions { display: flex; gap: .75rem; justify-content: flex-end; }
+  .merge-log {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem;
+    margin: 1rem 0;
+    font-size: .8rem;
+    font-family: monospace;
+    color: var(--success);
+    line-height: 1.7;
+    max-height: 180px;
+    overflow-y: auto;
+  }
+
+  /* ── Progress banner ───────────────────────────── */
+  .progress-banner {
+    background: var(--tag-bg);
+    border: 1px solid rgba(201,123,46,.3);
+    border-radius: 8px;
+    padding: .75rem 1.25rem;
+    font-size: .85rem;
+    color: var(--accent2);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+
+  @media (max-width: 640px) {
+    header { padding: 1rem; }
+    main { padding: 1rem; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Login screen ───────────────────────────────────────────────────────── -->
+<div id="login-screen">
+  <div class="login-mark">Clover<span>Merge</span></div>
+  <div class="login-card">
+    <h2>Customer Merge Tool</h2>
+    <p>Connect your Clover account to find and merge duplicate customer profiles — keeping your database clean and order history intact.</p>
+    <a class="btn btn-primary" href="/oauth/start" style="width:100%;justify-content:center;font-size:1.05rem;">
+      🔗 &nbsp;Connect with Clover
+    </a>
+  </div>
+  <p style="color:var(--muted);font-size:.8rem;">Your credentials are never stored. OAuth tokens are session-only.</p>
+</div>
+
+<!-- ── App screen ─────────────────────────────────────────────────────────── -->
+<div id="app-screen">
+  <header>
+    <div class="logo">Clover<span>Merge</span></div>
+    <div class="header-right">
+      <span class="mid-text" id="merchant-label"></span>
+      <button class="btn btn-ghost" id="refresh-btn" onclick="loadCustomers()">↺ Refresh</button>
+      <button class="btn btn-ghost" onclick="logout()">Sign Out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Stats -->
+    <div class="stats-bar">
+      <div class="stat">
+        <div class="stat-label">Total Customers</div>
+        <div class="stat-value" id="stat-total">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Duplicate Groups</div>
+        <div class="stat-value" id="stat-groups">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Merges Performed</div>
+        <div class="stat-value" id="stat-merges">0</div>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading">
+      <div class="spinner"></div>
+      <span style="color:var(--muted)">Loading customers from Clover…</span>
+    </div>
+
+    <!-- Content -->
+    <div id="content" style="display:none">
+
+      <!-- Controls -->
+      <div class="controls">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Search by name, email, or phone…" oninput="renderGroups()">
+        </div>
+        <div class="filter-tabs">
+          <button class="tab active" onclick="setFilter('auto',this)">Auto-Detected</button>
+          <button class="tab" onclick="setFilter('manual',this)">Manual Merge</button>
+        </div>
+      </div>
+
+      <!-- Auto-detected duplicates -->
+      <div id="auto-view">
+        <div class="section-title">Detected Duplicate Groups</div>
+        <div id="groups-list"></div>
+      </div>
+
+      <!-- Manual merge -->
+      <div id="manual-view" style="display:none">
+        <div class="section-title">Manual Customer Merge</div>
+        <div class="manual-panel">
+          <h3>Select customers to merge</h3>
+          <div class="manual-row">
+            <div class="form-group">
+              <label>Keep this customer (Primary)</label>
+              <select id="manual-primary">
+                <option value="">— Choose primary —</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Merge &amp; remove (Duplicate)</label>
+              <select id="manual-duplicate">
+                <option value="">— Choose duplicate —</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" onclick="startManualMerge()">Merge →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ── Confirm dialog ─────────────────────────────────────────────────────── -->
+<div class="overlay" id="confirm-overlay" style="display:none" onclick="closeDialog(event)">
+  <div class="dialog">
+    <h2>Confirm Merge</h2>
+    <p id="confirm-msg"></p>
+    <div id="merge-result" style="display:none">
+      <div class="merge-log" id="merge-log"></div>
+    </div>
+    <div class="dialog-actions" id="dialog-actions">
+      <button class="btn btn-ghost" onclick="hideDialog()">Cancel</button>
+      <button class="btn btn-danger" id="confirm-btn">Merge & Delete Duplicate</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Toast container ────────────────────────────────────────────────────── -->
+<div id="toast-container"></div>
+
+<script>
+// ── State ────────────────────────────────────────────────────────────────────
+let allCustomers = [];
+let groups = [];
+let mergeCount = 0;
+let pendingMerge = null;
+let currentFilter = 'auto';
+// groupPrimaries[groupIndex] = customerId chosen as primary
+const groupPrimaries = {};
+
+// ── Boot ─────────────────────────────────────────────────────────────────────
+async function boot() {
+  const res = await fetch('/oauth/status').then(r => r.json());
+  if (!res.authenticated) {
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('app-screen').style.display = 'none';
+    return;
+  }
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app-screen').style.display = 'block';
+  document.getElementById('merchant-label').textContent = `MID: ${res.merchantId}`;
+  loadCustomers();
+}
+
+async function logout() {
+  await fetch('/oauth/logout', { method: 'POST' });
+  location.reload();
+}
+
+// ── Load & analyse customers ─────────────────────────────────────────────────
+async function loadCustomers() {
+  showLoading(true);
+  try {
+    const data = await fetch('/api/customers').then(r => r.json());
+    if (data.error) throw new Error(data.error);
+    allCustomers = data.customers;
+    document.getElementById('stat-total').textContent = allCustomers.length;
+    groups = detectDuplicates(allCustomers);
+    document.getElementById('stat-groups').textContent = groups.length;
+    populateManualSelects();
+    showLoading(false);
+    document.getElementById('content').style.display = 'block';
+    renderGroups();
+  } catch (err) {
+    showLoading(false);
+    toast('error', 'Failed to load customers', err.message);
+  }
+}
+
+function showLoading(on) {
+  document.getElementById('loading').style.display = on ? 'flex' : 'none';
+  document.getElementById('content').style.display = on ? 'none' : 'block';
+}
+
+// ── Duplicate detection ───────────────────────────────────────────────────────
+function normalise(s = '') {
+  return s.toLowerCase().replace(/\s+/g, ' ').trim();
+}
+function cleanPhone(p = '') {
+  return p.replace(/\D/g, '').replace(/^1/, '');
+}
+
+function detectDuplicates(customers) {
+  const groups = [];
+  const used = new Set();
+
+  // Index by email and phone for O(n) grouping
+  const byEmail = {};
+  const byPhone = {};
+  const byName  = {};
+
+  customers.forEach(c => {
+    const emails = (c.emailAddresses?.elements || []).map(e => normalise(e.emailAddress)).filter(Boolean);
+    const phones = (c.phoneNumbers?.elements   || []).map(p => cleanPhone(p.phoneNumber)).filter(p => p.length >= 7);
+    const name   = normalise(`${c.firstName || ''} ${c.lastName || ''}`).trim();
+
+    emails.forEach(e => { (byEmail[e] = byEmail[e] || []).push(c.id); });
+    phones.forEach(p => { (byPhone[p] = byPhone[p] || []).push(c.id); });
+    if (name) (byName[name]  = byName[name] || []).push(c.id);
+  });
+
+  const clusterSets = {};
+  function link(ids, reason) {
+    // Find any existing cluster these ids touch
+    let target = null;
+    ids.forEach(id => { if (clusterSets[id]) target = clusterSets[id]; });
+    if (!target) { target = { ids: new Set(), reasons: new Set() }; }
+    ids.forEach(id => { target.ids.add(id); clusterSets[id] = target; });
+    target.reasons.add(reason);
+  }
+
+  Object.entries(byEmail).forEach(([email, ids]) => { if (ids.length > 1) link(ids, `email: ${email}`); });
+  Object.entries(byPhone).forEach(([ph,    ids]) => { if (ids.length > 1) link(ids, `phone: ${ph}`); });
+  Object.entries(byName ).forEach(([name,  ids]) => { if (ids.length > 1) link(ids, `name: ${name}`); });
+
+  const seen = new Set();
+  Object.values(clusterSets).forEach(cluster => {
+    const key = [...cluster.ids].sort().join(',');
+    if (seen.has(key)) return;
+    seen.add(key);
+    if (cluster.ids.size < 2) return;
+
+    const members = [...cluster.ids].map(id => allCustomers.find(c => c.id === id)).filter(Boolean);
+    groups.push({ members, reasons: [...cluster.reasons] });
+  });
+
+  return groups;
+}
+
+// ── Render ────────────────────────────────────────────────────────────────────
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('auto-view').style.display   = f === 'auto'   ? '' : 'none';
+  document.getElementById('manual-view').style.display = f === 'manual' ? '' : 'none';
+}
+
+function renderGroups() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const list = document.getElementById('groups-list');
+
+  let visible = groups.filter(g =>
+    g.members.some(c => {
+      const name   = `${c.firstName||''} ${c.lastName||''}`.toLowerCase();
+      const emails = (c.emailAddresses?.elements||[]).map(e=>e.emailAddress||'').join(' ').toLowerCase();
+      const phones = (c.phoneNumbers?.elements||[]).map(p=>p.phoneNumber||'').join(' ');
+      return name.includes(q) || emails.includes(q) || phones.includes(q);
+    })
+  );
+
+  if (visible.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">✅</div>
+        <h3>${groups.length === 0 ? 'No duplicate customers found!' : 'No results for that search'}</h3>
+        <p style="margin-top:.5rem">${groups.length === 0 ? 'Your customer database looks clean.' : 'Try a different search term.'}</p>
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = visible.map((g, i) => renderGroup(g, i)).join('');
+}
+
+function renderGroup(g, idx) {
+  const primaryId = groupPrimaries[idx] || g.members[0].id;
+  const confidence = g.reasons.some(r => r.startsWith('email')) ? 'High' :
+                     g.reasons.some(r => r.startsWith('phone')) ? 'High' : 'Medium';
+  const badgeClass = confidence === 'High' ? 'high' : 'medium';
+  const groupName  = `${g.members[0].firstName || ''} ${g.members[0].lastName || ''}`.trim() || 'Unknown';
+
+  return `
+  <div class="group-card" id="group-${idx}">
+    <div class="group-header" onclick="toggleGroup(${idx})">
+      <div class="group-title">${esc(groupName)}</div>
+      <div class="group-meta">
+        <span class="badge">${g.members.length} duplicates</span>
+        <span class="badge ${badgeClass}">${confidence} confidence</span>
+        <span style="font-size:.75rem;color:var(--muted)">${g.reasons.slice(0,2).map(esc).join(' · ')}</span>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="group-body">
+      <div class="customers-grid">
+        ${g.members.map(c => renderCustomerCell(c, idx, primaryId)).join('')}
+      </div>
+      <div class="group-actions">
+        <span class="group-actions-hint">
+          Select a primary customer, then merge the rest.
+        </span>
+        <button class="btn btn-danger"
+          onclick="confirmMerge(${idx})"
+          ${g.members.length < 2 ? 'disabled' : ''}>
+          Merge Duplicates →
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderCustomerCell(c, groupIdx, primaryId) {
+  const isPrimary = c.id === primaryId;
+  const name = `${c.firstName||''} ${c.lastName||''}`.trim() || '—';
+  const emails = (c.emailAddresses?.elements||[]).map(e=>e.emailAddress).filter(Boolean);
+  const phones = (c.phoneNumbers?.elements||[]).map(p=>p.phoneNumber).filter(Boolean);
+  const created = c.createdTime ? new Date(c.createdTime).toLocaleDateString() : '—';
+
+  return `
+  <div class="customer-cell ${isPrimary ? 'primary-selected' : ''}">
+    ${isPrimary ? '<span class="primary-badge">Primary</span>' : ''}
+    <div class="customer-name">${esc(name)}</div>
+    <div class="customer-detail">🆔 ${esc(c.id.slice(0,8))}…</div>
+    ${emails.map(e => `<div class="customer-detail highlight">✉️ ${esc(e)}</div>`).join('')}
+    ${phones.map(p => `<div class="customer-detail">📞 ${esc(p)}</div>`).join('')}
+    <div class="customer-detail">📅 Created ${esc(created)}</div>
+    <button class="set-primary-btn ${isPrimary ? 'is-primary' : ''}"
+      onclick="setPrimary(${groupIdx}, '${c.id}')"
+      ${isPrimary ? 'disabled' : ''}>
+      ${isPrimary ? '✓ Primary' : 'Set as Primary'}
+    </button>
+  </div>`;
+}
+
+function toggleGroup(idx) {
+  document.getElementById(`group-${idx}`).classList.toggle('open');
+}
+
+function setPrimary(groupIdx, customerId) {
+  groupPrimaries[groupIdx] = customerId;
+  renderGroups();
+  // Re-open the group
+  const card = document.getElementById(`group-${groupIdx}`);
+  if (card) card.classList.add('open');
+}
+
+// ── Merge flow ────────────────────────────────────────────────────────────────
+function confirmMerge(groupIdx) {
+  const g = groups[groupIdx];
+  const primaryId = groupPrimaries[groupIdx] || g.members[0].id;
+  const primary   = g.members.find(c => c.id === primaryId);
+  const dupes     = g.members.filter(c => c.id !== primaryId);
+  const primaryName = `${primary.firstName||''} ${primary.lastName||''}`.trim() || primaryId;
+
+  pendingMerge = { groupIdx, primaryId, dupeIds: dupes.map(c => c.id), dupes };
+
+  document.getElementById('confirm-msg').innerHTML =
+    `<strong>${esc(primaryName)}</strong> will be kept as the primary profile. ` +
+    `The following ${dupes.length} duplicate(s) will have their orders reassigned and then be deleted:<br><br>` +
+    dupes.map(d => `<strong>${esc(`${d.firstName||''} ${d.lastName||''}`.trim()||d.id)}</strong>`).join(', ') +
+    `<br><br>This action cannot be undone.`;
+
+  document.getElementById('merge-result').style.display = 'none';
+  document.getElementById('dialog-actions').innerHTML = `
+    <button class="btn btn-ghost" onclick="hideDialog()">Cancel</button>
+    <button class="btn btn-danger" onclick="executeMerge()">Merge & Delete Duplicate${dupes.length>1?'s':''}</button>`;
+
+  document.getElementById('confirm-overlay').style.display = 'flex';
+}
+
+function startManualMerge() {
+  const primaryId   = document.getElementById('manual-primary').value;
+  const duplicateId = document.getElementById('manual-duplicate').value;
+  if (!primaryId || !duplicateId) { toast('error', 'Select both customers', ''); return; }
+  if (primaryId === duplicateId)  { toast('error', 'Same customer selected', 'Choose two different customers'); return; }
+
+  const primary   = allCustomers.find(c => c.id === primaryId);
+  const duplicate = allCustomers.find(c => c.id === duplicateId);
+  const pName = `${primary?.firstName||''} ${primary?.lastName||''}`.trim() || primaryId;
+  const dName = `${duplicate?.firstName||''} ${duplicate?.lastName||''}`.trim() || duplicateId;
+
+  pendingMerge = { groupIdx: null, primaryId, dupeIds: [duplicateId], dupes: [duplicate] };
+
+  document.getElementById('confirm-msg').innerHTML =
+    `<strong>${esc(pName)}</strong> will be kept. <strong>${esc(dName)}</strong> will have its orders ` +
+    `reassigned and then be deleted.<br><br>This action cannot be undone.`;
+
+  document.getElementById('merge-result').style.display = 'none';
+  document.getElementById('dialog-actions').innerHTML = `
+    <button class="btn btn-ghost" onclick="hideDialog()">Cancel</button>
+    <button class="btn btn-danger" onclick="executeMerge()">Merge & Delete Duplicate</button>`;
+
+  document.getElementById('confirm-overlay').style.display = 'flex';
+}
+
+async function executeMerge() {
+  if (!pendingMerge) return;
+  const { groupIdx, primaryId, dupeIds } = pendingMerge;
+
+  document.getElementById('dialog-actions').innerHTML =
+    `<span style="color:var(--muted);font-size:.9rem">Merging… please wait</span>`;
+
+  const allLogs = [];
+  let anyError = false;
+
+  for (const duplicateId of dupeIds) {
+    try {
+      const res = await fetch('/api/customers/merge', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ primaryId, duplicateId })
+      }).then(r => r.json());
+
+      if (res.error) { allLogs.push(`❌ Error: ${res.error}`); anyError = true; }
+      else { allLogs.push(...(res.log||[])); }
+    } catch (err) {
+      allLogs.push(`❌ Network error: ${err.message}`);
+      anyError = true;
+    }
+  }
+
+  document.getElementById('merge-result').style.display = 'block';
+  document.getElementById('merge-log').textContent = allLogs.join('\n');
+
+  if (!anyError) {
+    mergeCount += dupeIds.length;
+    document.getElementById('stat-merges').textContent = mergeCount;
+
+    // Remove merged duplicates from local state
+    const removedIds = new Set(dupeIds);
+    allCustomers = allCustomers.filter(c => !removedIds.has(c.id));
+    document.getElementById('stat-total').textContent = allCustomers.length;
+
+    if (groupIdx !== null) {
+      groups[groupIdx].members = groups[groupIdx].members.filter(c => !removedIds.has(c.id));
+      if (groups[groupIdx].members.length < 2) groups.splice(groupIdx, 1);
+    }
+    groups = groups.filter(g => g.members.length >= 2);
+    document.getElementById('stat-groups').textContent = groups.length;
+    populateManualSelects();
+    renderGroups();
+
+    toast('success', 'Merge complete!', `${dupeIds.length} duplicate(s) removed`);
+    document.getElementById('dialog-actions').innerHTML = `<button class="btn btn-ghost" onclick="hideDialog()">Close</button>`;
+  } else {
+    toast('error', 'Merge had errors', 'Check the log above');
+    document.getElementById('dialog-actions').innerHTML = `<button class="btn btn-ghost" onclick="hideDialog()">Close</button>`;
+  }
+}
+
+function hideDialog() {
+  document.getElementById('confirm-overlay').style.display = 'none';
+  pendingMerge = null;
+}
+function closeDialog(e) {
+  if (e.target.id === 'confirm-overlay') hideDialog();
+}
+
+// ── Manual selects ────────────────────────────────────────────────────────────
+function populateManualSelects() {
+  const sorted = [...allCustomers].sort((a,b) => {
+    const an = `${a.firstName||''} ${a.lastName||''}`.trim();
+    const bn = `${b.firstName||''} ${b.lastName||''}`.trim();
+    return an.localeCompare(bn);
+  });
+  const opts = sorted.map(c => {
+    const name = `${c.firstName||''} ${c.lastName||''}`.trim() || '(no name)';
+    const email = c.emailAddresses?.elements?.[0]?.emailAddress || '';
+    return `<option value="${c.id}">${esc(name)}${email ? ` — ${esc(email)}` : ''}</option>`;
+  }).join('');
+
+  const blankOpt = sel => `<option value="">— Choose —</option>` + opts;
+  document.getElementById('manual-primary').innerHTML   = blankOpt();
+  document.getElementById('manual-duplicate').innerHTML = blankOpt();
+}
+
+// ── Utilities ─────────────────────────────────────────────────────────────────
+function esc(s='') {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function toast(type, title, msg) {
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `
+    <span class="toast-icon">${type === 'success' ? '✅' : '❌'}</span>
+    <div class="toast-body">
+      <div class="toast-title">${esc(title)}</div>
+      ${msg ? `<div class="toast-msg">${esc(msg)}</div>` : ''}
+    </div>`;
+  document.getElementById('toast-container').appendChild(el);
+  setTimeout(() => el.remove(), 5000);
+}
+
+boot();
+</script>
+</body>
+</html>
